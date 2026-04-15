@@ -1,3 +1,14 @@
+<?php
+    namespace Projeto\Telas;
+    require_once("../DAO/Conexao.php");
+    require_once("../DAO/Atualizar.php");
+    use Projeto\DAO\Conexao;
+    use Projeto\DAO\Atualizar;
+
+    $conexao = new Conexao();
+    $atualizar = new Atualizar();
+    $resultado = "";
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,6 +19,35 @@
      <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
 </head>
 <body>
-    
+    <h1>Atualizar Cliente</h1>
+    <form method="POST">
+        <label>Código:</label>
+        <input type="number" name="codigo" id="codigo">
+        <br><br>
+        <label>Escolha o campo que deseja atualizar:</label>
+        <select name="campo" id="campo">
+            <option value="nome">Nome</option>
+            <option value="telefone">Telefone</option>
+            <option value="endereco">Endereço</option>
+        </select>
+        <br><br>
+        <label>Informe o novo dado</label>
+        <input type="text" name="novoDado" id="novoDado">
+        <br><br>
+        <button type="submit">Atualizar
+            <?php
+                $codigo = $_POST['codigo'];
+                $campo = $_POST['campo'];
+                $novoDado = $_POST['novoDado'];
+
+                $resultado = $atualizar->AtualizarCliente($conexao,$codigo,$campo,$novoDado);
+
+            ?>
+        </button>
+    </form>
+    <div>
+        <?php echo $resultado;?>
+    </div>
+    <a href="../index.php" class="btn btn-secondary">Voltar</a>
 </body>
 </html>
